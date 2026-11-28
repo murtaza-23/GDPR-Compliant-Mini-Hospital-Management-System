@@ -377,9 +377,8 @@ def authenticate_user(username: str, password: str):
         if conn:
             conn.close()
 
- # GDPR Storage Limitation (Article 5(1)(e)):
+ # Enforces GDPR storage limitation by automatically purging expired records -> bonus task
 def enforce_gdpr_retention(actor_id: int = 1, actor_role: str = "system") -> int:
-    # Checks for patient records whose retention timer has expired and deletes them -> bonus task
     conn = None
     deleted_count = 0
     try:
@@ -467,7 +466,7 @@ def format_remaining_time(expires_at_str: str) -> str:
 if not st.session_state["gdpr_consent"]:
     st.title("Community Hospital Management System")
     st.warning(
-        "**GDPR Privacy & Express Consent Notice (Articles 5, 6 & 13)**\n\n"
+        "**GDPR Privacy & Express Consent Notice**\n\n"
         "In accordance with GDPR data minimization and transparency principles:\n"
         "- Patient PII (names, contacts, diagnoses) is encrypted at rest using Fernet (AES-128-CBC + HMAC).\n"
         "- Access is strictly enforced via Role-Based Access Control (Admin, Doctor, Receptionist).\n"
