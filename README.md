@@ -2,7 +2,7 @@
 
 A role-based hospital governance and patient record management web application built with **Python**, **Streamlit**, and **SQLite**. The system implements the **CIA Triad (Confidentiality, Integrity, Availability)** across its database, cryptographic utilities, and interface while enforcing core **GDPR** privacy controls.
 
-**Live App:** [https://gdpr-hospital-governance.streamlit.app]
+**Live App:** https://gdpr-hospital-governance.streamlit.app
 
 ---
 
